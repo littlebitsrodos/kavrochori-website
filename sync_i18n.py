@@ -98,29 +98,34 @@ SCHEMA = {
     },
 }
 
+# SEO page metadata (`title`, `description`) is independent of Open Graph / Twitter copy.
+# Social `og_description` / `twitter_description` stay on main's garden-apartment, oven, view text.
 VARIANTS = {
     "en": {
         "locale": "en_US",
-        "title": "Maisonette with self-contained garden apartment — Kavrochori, Heraklion, Crete",
-        "description": "Independent 262 sqm home on a 617 sqm plot west of Heraklion. 7 minutes from hospital and research institutions (PAGNI, FORTH). Ideal for doctors, researchers, and academics.",
+        "title": "Maisonette with garden apartment — Kavrochori, Crete",
+        "description": "Independent 262 sqm home on a 617 sqm plot west of Heraklion. 7 min from hospital and research (PAGNI, FORTH). Ideal for doctors, researchers and academics.",
         "og_title": "Maisonette — Kavrochori, Heraklion, Crete",
         "og_description": "Independent home with a self-contained garden-level apartment. 617 sqm plot, wood-fired oven, mountain views.",
+        "twitter_description": "Independent home with a self-contained garden-level apartment. 617 sqm plot, wood-fired oven, mountain views.",
         "og_image_alt": "Maisonette with garden in Kavrochori, Heraklion, Crete",
     },
     "de": {
         "locale": "de_DE",
-        "title": "Freistehendes Haus mit eigenständiger Gartenwohnung — Kavrochori, Heraklion, Kreta",
-        "description": "Freistehendes Wohnhaus, 262 m² auf 617 m² Grundstück westlich von Heraklion. 7 Minuten zu Klinik und Forschung (PAGNI, FORTH). Ideal für Ärzte, Forscher und Akademiker.",
+        "title": "Freistehendes Haus mit Gartenwohnung — Kavrochori, Kreta",
+        "description": "Freistehendes Haus, 262 m² auf 617 m² Grundstück westlich Heraklion. 7 Min. zu Klinik und Forschung (PAGNI, FORTH). Ideal für Ärzte, Forscher und Akademiker.",
         "og_title": "Freistehendes Haus — Kavrochori, Heraklion, Kreta",
         "og_description": "Freistehendes Haus mit eigenständiger Gartenwohnung im Souterrain. 617 m² Grundstück, Holzofen, Bergblick.",
+        "twitter_description": "Freistehendes Haus mit eigenständiger Gartenwohnung im Souterrain. 617 m² Grundstück, Holzofen, Bergblick.",
         "og_image_alt": "Freistehendes Haus mit Garten in Kavrochori, Heraklion, Kreta",
     },
     "nl": {
         "locale": "nl_NL",
-        "title": "Vrijstaand huis met zelfstandig tuinappartement — Kavrochori, Heraklion, Kreta",
-        "description": "Vrijstaand huis, 262 m² op 617 m² perceel ten westen van Heraklion. 7 minuten van ziekenhuis en onderzoek (PAGNI, FORTH). Ideaal voor artsen, onderzoekers en academici.",
+        "title": "Vrijstaand huis met tuinappartement — Kavrochori, Kreta",
+        "description": "Vrijstaand huis, 262 m² op 617 m² perceel west van Heraklion. 7 min. van ziekenhuis en onderzoek (PAGNI, FORTH). Ideaal voor artsen, onderzoekers en academici.",
         "og_title": "Vrijstaand huis — Kavrochori, Heraklion, Kreta",
         "og_description": "Vrijstaande woning met een zelfstandig tuinappartement op het souterrain. 617 m² perceel, houtgestookte oven, bergzicht.",
+        "twitter_description": "Vrijstaande woning met een zelfstandig tuinappartement op het souterrain. 617 m² perceel, houtgestookte oven, bergzicht.",
         "og_image_alt": "Vrijstaand huis met tuin in Kavrochori, Heraklion, Kreta",
     },
     "he": {
@@ -130,14 +135,16 @@ VARIANTS = {
         "description": "בית עצמאי בשטח 262 מ״ר על מגרש של 617 מ״ר ממערב להרקליון. שבע דקות מבית החולים וממוסדות המחקר (PAGNI, FORTH). מתאים לרופאים, חוקרים ואנשי אקדמיה.",
         "og_title": "בית פרטי — קאברוכורי, הרקליון, כרתים",
         "og_description": "בית עצמאי עם דירת גן נפרדת במפלס התחתון. מגרש 617 מ״ר, טאבון עצים, נוף להרים.",
+        "twitter_description": "בית עצמאי עם דירת גן נפרדת במפלס התחתון. מגרש 617 מ״ר, טאבון עצים, נוף להרים.",
         "og_image_alt": "בית פרטי עם גן בקאברוכורי, הרקליון, כרתים",
     },
     "fr": {
         "locale": "fr_FR",
-        "title": "Maison indépendante avec appartement de jardin autonome — Kavrochori, Héraklion, Crète",
-        "description": "Maison indépendante de 262 m² sur un terrain de 617 m² à l'ouest d'Héraklion. À 7 minutes du CHU et de la recherche (PAGNI, FORTH). Idéale pour médecins, chercheurs et universitaires.",
+        "title": "Maison avec appartement de jardin — Kavrochori, Crète",
+        "description": "Maison indépendante 262 m², terrain 617 m² à l'ouest d'Héraklion. 7 min du CHU et recherche (PAGNI, FORTH). Pour médecins, chercheurs et universitaires.",
         "og_title": "Maison indépendante — Kavrochori, Héraklion, Crète",
         "og_description": "Maison individuelle avec appartement de jardin autonome au niveau inférieur. Terrain de 617 m², four à bois, vue sur les montagnes.",
+        "twitter_description": "Maison individuelle avec appartement de jardin autonome au niveau inférieur. Terrain de 617 m², four à bois, vue sur les montagnes.",
         "og_image_alt": "Maison avec jardin à Kavrochori, Héraklion, Crète",
     },
 }
@@ -335,7 +342,7 @@ def generate_variant(master_html: str, lang: str, cfg: dict | None) -> str:
         html = _swap_meta(html, "property", "og:description", cfg["og_description"])
         html = _swap_meta(html, "property", "og:image:alt", cfg["og_image_alt"])
         html = _swap_meta(html, "name", "twitter:title", cfg["og_title"])
-        html = _swap_meta(html, "name", "twitter:description", cfg["og_description"])
+        html = _swap_meta(html, "name", "twitter:description", cfg["twitter_description"])
         html = html.replace(
             '<button class="active" onclick="setLang(\'el\', event)">',
             '<button onclick="setLang(\'el\', event)">',
